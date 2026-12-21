@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos477.erdos_477",
+    "Erdos477.erdos_477.variants.monomial",
+    "Erdos477.erdos_477.variants.S_sq",
+    "Erdos477.erdos_477.variants.degree_two_dvd_condition_b_ne_zero",
+    "Erdos477.degree_two_no_complement"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

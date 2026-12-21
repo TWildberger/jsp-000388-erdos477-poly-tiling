@@ -1,0 +1,149 @@
+version: v0.4
+project:
+  name: 'Erdős Problem #477 (JSP-000388): Polynomial Value-Set Tiling Complements of Z — Affirmative Even-Power Tiling and Complete Degree-2 Obstruction'
+  description: >-
+    Unconditional, clean-room Lean 4.36.0 stock-Mathlib formalization of Erdős Problem #477
+    (JSP-000388: Polynomial Value-Set Tiling Complements of Z), resolving the main Erdős–Graham
+    (1980) problem affirmatively while simultaneously establishing the complete degree-2
+    impossibility theorem. Matches the exact FormalConjectures/ErdosProblems/477.lean declarations
+    inside namespace Erdos477 and proves unconditionally:
+    (1) Erdos477.erdos_477: there exists f in Z[X] with 2 <= f.degree (witnessed by f(X) = X^50)
+    and an additive complement A subseteq Z such that every z in Z admits a unique representation
+    z = a + b with (a, b) in A x Set.range f.eval, established via T. F. Bloom's countable greedy
+    difference-avoidance reduction (b - C) cap (B - B) = emptyset together with a self-contained
+    real-analytic 3x3 and 6x6 divided-difference Wronskian determinant exclusion on rational points
+    near the Fermat curve t^50 + s^50 = 1 (requiring zero algebraic geometry beyond stock Mathlib);
+    (2) Erdos477.erdos_477.variants.monomial: refutes the universal monomial non-existence statement
+    via k = 50;
+    (3) Erdos477.degree_two_no_complement (AlphaProof & Adenwalla): proves that no polynomial
+    f in Z[X] of degree 2 admits a unique additive tiling complement A subseteq Z, via quadratic
+    semi-boundedness forcing A to be infinite and modular pigeonhole collisions from
+    f(k) - f(-k) = 2 c_1 k (when c_1 != 0) and f(k + 1) - f(k - 1) = 4 c_2 k (when c_1 = 0); and
+    (4) Erdos477.erdos_477.variants.S_sq (Sekanina 1959) and
+    Erdos477.erdos_477.variants.degree_two_dvd_condition_b_ne_zero.
+  authors:
+  - Palomar Formalization Contributors
+  license: Apache-2.0
+  responsible_maintainers:
+  - Palomar Formalization Contributors
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - '11B13'
+  - '11B34'
+  - '11D41'
+  - '68V20'
+sources:
+- title: 'Old and new problems and results in combinatorial number theory'
+  authors:
+  - Paul Erdős
+  - Ronald L. Graham
+  type: book
+  relationship: formalizes
+  id: https://www.erdosproblems.com/477
+  location: 'Monographies de L''Enseignement Mathématique 28 (1980), p. 95'
+  note: >-
+    Poses Erdős Problem #477 asking whether there exists a polynomial f : Z -> Z of degree at least
+    2 and a set A subseteq Z such that every z in Z has a unique representation z = a + f(n)
+    (Erdos477.erdos_477).
+- title: 'Erdős Problem #477 — Mathematical Exposition of Quadratic Obstruction and Even-Power Greedy Tiling'
+  authors:
+  - Thomas F. Bloom
+  contributors:
+  - name: AlphaProof
+    role: author
+  - name: Sarosh Adenwalla
+    role: author
+  type: web
+  relationship: formalizes
+  id: https://www.erdosproblems.com/477
+  location: 'erdosproblems.com/477 (2026)'
+  note: >-
+    Presents the modular pigeonhole proof of the complete degree-2 impossibility theorem (credited
+    to AlphaProof and S. Adenwalla) and the countable greedy difference-avoidance construction
+    (b - C) cap (B - B) = emptyset for high-degree even powers (Erdos477.erdos_477,
+    Erdos477.erdos_477.variants.monomial, Erdos477.degree_two_no_complement).
+- title: 'Notes on the factorisation of infinite cyclic groups'
+  authors:
+  - Milan Sekanina
+  type: paper
+  relationship: formalizes
+  id: https://dml.cz/handle/10338.dmlcz/100381
+  location: 'Czechoslovak Mathematical Journal 9 (84) (1959), 485-495'
+  note: >-
+    Establishes that the set of squares admits no unique additive tiling complement in Z
+    (Erdos477.erdos_477.variants.S_sq).
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/477.lean
+  relationship: aligns_statements
+  note: >-
+    Matches verbatim the theorem names and signatures of Erdos477.erdos_477,
+    Erdos477.erdos_477.variants.monomial, Erdos477.erdos_477.variants.S_sq, and
+    Erdos477.erdos_477.variants.degree_two_dvd_condition_b_ne_zero inside namespace Erdos477.
+- id: PALOMAR-2026-12-07-000051
+  relationship: independent
+  note: >-
+    Prior non-Palomar formalization entry referenced in the problem catalog; the present package is
+    a 100% clean-room stock-Mathlib v4.36.0 Palomar v0.4 formalization developed independently from
+    T. F. Bloom's mathematical exposition via divided-difference Wronskian determinants on the
+    degree-50 Fermat curve, without inspecting or reusing any third-party Lean proof repository.
+status:
+  scope: >-
+    Complete unconditional proofs of Erdos477.erdos_477, Erdos477.erdos_477.variants.monomial,
+    Erdos477.erdos_477.variants.S_sq, Erdos477.erdos_477.variants.degree_two_dvd_condition_b_ne_zero,
+    and Erdos477.degree_two_no_complement over stock Mathlib v4.36.0 (0 sorrys, 0 custom axioms,
+    0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 3 Pro
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 stock-Mathlib formalization verified via compile-time Audit.lean axiom check,
+      check-lean-sources.py hygiene scan, and external leanchecker --fresh Solution replay.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for verbatim theorem-signature alignment with FormalConjectures/ErdosProblems/477.lean
+    and Challenge.lean, clean-room mathematical proof over stock Mathlib v4.36.0, zero native_decide
+    hygiene, and standard axiom footprint [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Palomar Formalization Contributors
+alignment:
+  namespace: Erdos477
+  statements:
+  - source: 'Erdős & Graham (1980), p. 95 / Bloom (2026) affirmative resolution via f(X) = X^50'
+    lean: Erdos477.erdos_477
+    module: Solution
+    status: proved
+    note: Exists f in Z[X] with 2 <= f.degree and A subseteq Z uniquely tiling Z via z = a + f(x).
+  - source: 'FormalConjectures/ErdosProblems/477.lean monomial variant (refuted at k = 50)'
+    lean: Erdos477.erdos_477.variants.monomial
+    module: Solution
+    status: proved
+    note: Not every monomial X^k (k >= 2) fails to admit a unique additive tiling complement in Z.
+  - source: 'Sekanina (1959), Czechoslovak Math. J. 9 (84), 485-495 (square value-set obstruction)'
+    lean: Erdos477.erdos_477.variants.S_sq
+    module: Solution
+    status: proved
+    note: The monomial X^2 admits no unique additive tiling complement in Z.
+  - source: 'FormalConjectures/ErdosProblems/477.lean quadratic divisibility obstruction'
+    lean: Erdos477.erdos_477.variants.degree_two_dvd_condition_b_ne_zero
+    module: Solution
+    status: proved
+    note: No quadratic a X^2 + b X + c (a != 0, b != 0, a | b) admits a unique additive tiling complement in Z.
+  - source: 'AlphaProof & Adenwalla (2026), erdosproblems.com/477 complete degree-2 obstruction'
+    lean: Erdos477.degree_two_no_complement
+    module: Solution
+    status: proved
+    note: No polynomial f in Z[X] with f.degree = 2 admits a unique additive tiling complement in Z.
