@@ -12,7 +12,8 @@ project:
     z = a + b with (a, b) in A x Set.range f.eval, established via T. F. Bloom's countable greedy
     difference-avoidance reduction (b - C) cap (B - B) = emptyset together with a self-contained
     real-analytic 3x3 and 6x6 divided-difference Wronskian determinant exclusion on rational points
-    near the Fermat curve t^50 + s^50 = 1 (requiring zero algebraic geometry beyond stock Mathlib);
+    near the Fermat curve t^50 + s^50 = 1 (requiring zero algebraic geometry beyond stock Mathlib;
+    author-derived elementary Wronskian curve argument, novelty unknown);
     (2) Erdos477.erdos_477.variants.monomial: refutes the universal monomial non-existence statement
     via k = 50;
     (3) Erdos477.degree_two_no_complement (AlphaProof & Adenwalla): proves that no polynomial
@@ -22,10 +23,18 @@ project:
     (4) Erdos477.erdos_477.variants.S_sq (Sekanina 1959) and
     Erdos477.erdos_477.variants.degree_two_dvd_condition_b_ne_zero.
   authors:
-  - Palomar Formalization Contributors
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+  - name: Anugya Sood
+    orcid: 0009-0007-0497-5998
   license: Apache-2.0
   responsible_maintainers:
-  - Palomar Formalization Contributors
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+  - name: Anugya Sood
+    orcid: 0009-0007-0497-5998
 classification:
   arxiv:
   - math.NT
@@ -77,18 +86,15 @@ sources:
     (Erdos477.erdos_477.variants.S_sq).
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/477.lean
-  relationship: aligns_statements
+  relationship: aligns_with
   note: >-
     Matches verbatim the theorem names and signatures of Erdos477.erdos_477,
     Erdos477.erdos_477.variants.monomial, Erdos477.erdos_477.variants.S_sq, and
-    Erdos477.erdos_477.variants.degree_two_dvd_condition_b_ne_zero inside namespace Erdos477.
-- id: PALOMAR-2026-12-07-000051
-  relationship: independent
-  note: >-
-    Prior non-Palomar formalization entry referenced in the problem catalog; the present package is
-    a 100% clean-room stock-Mathlib v4.36.0 Palomar v0.4 formalization developed independently from
-    T. F. Bloom's mathematical exposition via divided-difference Wronskian determinants on the
-    degree-50 Fermat curve, without inspecting or reusing any third-party Lean proof repository.
+    Erdos477.erdos_477.variants.degree_two_dvd_condition_b_ne_zero inside namespace Erdos477, and
+    adds Erdos477.degree_two_no_complement (100% clean-room stock-Mathlib v4.36.0 formalization
+    developed independently from T. F. Bloom's mathematical exposition via divided-difference
+    Wronskian determinants on the degree-50 Fermat curve, without inspecting or reusing any
+    third-party Lean proof repository).
 status:
   scope: >-
     Complete unconditional proofs of Erdos477.erdos_477, Erdos477.erdos_477.variants.monomial,
@@ -105,20 +111,26 @@ automation:
   methods:
   - method: agent
     models:
-    - Gemini 3 Pro
+    - Gemini Carbon
     framework: Google Antigravity
     tool_setup: >-
-      Lean 4.36.0 stock-Mathlib formalization verified via compile-time Audit.lean axiom check,
-      check-lean-sources.py hygiene scan, and external leanchecker --fresh Solution replay.
+      Under Tyler Wildberger's direction, Gemini Carbon (running in Google Antigravity) derived the
+      real-analytic 3x3 and 6x6 divided-difference Wronskian determinant exclusion on the degree-50
+      Fermat curve, drafted and iteratively debugged Erdos477Proofs/*.lean and Solution.lean over
+      stock Mathlib v4.36.0, and executed compile-time Audit.lean axiom checks, check-lean-sources.py
+      hygiene verification, and external leanchecker --fresh Solution replay.
 fidelity:
   divergences: []
 review:
   status: >-
-    Reviewed for verbatim theorem-signature alignment with FormalConjectures/ErdosProblems/477.lean
-    and Challenge.lean, clean-room mathematical proof over stock Mathlib v4.36.0, zero native_decide
-    hygiene, and standard axiom footprint [propext, Classical.choice, Quot.sound].
+    Tyler Wildberger and Anugya Sood reviewed the mathematical problem statements, proof accounts,
+    public exposition, and verbatim theorem-signature alignment with
+    FormalConjectures/ErdosProblems/477.lean, and inspected the compile-time Audit.lean axiom check,
+    check-lean-sources.py hygiene scan, and external leanchecker --fresh Solution replay executed by
+    Gemini Carbon.
   reviewers:
-  - Palomar Formalization Contributors
+  - Tyler Wildberger
+  - Anugya Sood (The Hebrew University of Jerusalem)
 alignment:
   namespace: Erdos477
   statements:
@@ -147,3 +159,7 @@ alignment:
     module: Solution
     status: proved
     note: No polynomial f in Z[X] with f.degree = 2 admits a unique additive tiling complement in Z.
+acknowledgements: >-
+  This research was supported by the Israel Science Foundation within the MAPATZ program
+  (Grant No. 399/23). We also thank Mathlib, Lean 4, The Formal Conjectures Authors, Paul Erdős,
+  Ronald L. Graham, Milan Sekanina, Thomas F. Bloom, AlphaProof, and Sarosh Adenwalla.

@@ -1,5 +1,7 @@
 # Erdős Problem #477 (`JSP-000388`): Polynomial Value-Set Tiling Complements of `ℤ` — Lean 4.36.0 Formalization
 
+**Authors:** Tyler Wildberger (ORCID: `0009-0004-8896-0539`) & Anugya Sood (Department of Philosophy, The Hebrew University of Jerusalem; ORCID: `0009-0007-0497-5998`)
+
 Standalone, clean-room, zero-`sorry`, zero-`native_decide` **Lean `v4.36.0`** (stock Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, Palomar `v0.4`) formalization for **Erdős Problem #477** (`JSP-000388`, *Polynomial Value-Set Tiling Complements of `ℤ`* — Erdős & Graham 1980, p. 95; Sekanina 1959; AlphaProof, Adenwalla, and Bloom 2026).
 
 ---

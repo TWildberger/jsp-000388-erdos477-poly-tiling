@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "Erdős Problem #477 (JSP-000388): Polynomial Value-Set Tiling Complements of Z in Lean 4.36.0"
+message: "If you use this formalization, please cite it using the metadata from this file."
+type: software
+license: Apache-2.0
+date-released: 2026-12-23
+authors:
+  - given-names: Tyler
+    family-names: Wildberger
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+  - given-names: Anugya
+    family-names: Sood
+    affiliation: "Department of Philosophy, The Hebrew University of Jerusalem"
+    orcid: "https://orcid.org/0009-0007-0497-5998"
+repository-code: "https://github.com/TWildberger/jsp-000388-erdos477-poly-tiling"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalized mathematics
+  - Erdos Problem 477
+  - polynomial tiling complements
+  - Fermat curve Wronskian
+  - additive combinatorics
