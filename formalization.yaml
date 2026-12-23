@@ -13,7 +13,8 @@ project:
     difference-avoidance reduction (b - C) cap (B - B) = emptyset together with a self-contained
     real-analytic 3x3 and 6x6 divided-difference Wronskian determinant exclusion on rational points
     near the Fermat curve t^50 + s^50 = 1 (requiring zero algebraic geometry beyond stock Mathlib;
-    author-derived elementary Wronskian curve argument, novelty unknown);
+    elementary Wronskian curve argument derived by Gemini Carbon under Tyler Wildberger's direction,
+    novelty unknown);
     (2) Erdos477.erdos_477.variants.monomial: refutes the universal monomial non-existence statement
     via k = 50;
     (3) Erdos477.degree_two_no_complement (AlphaProof & Adenwalla): proves that no polynomial
